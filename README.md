@@ -25,7 +25,7 @@
 ## Table of Contents
 
 - **Overview**
-  - [Mi:dm 2.0](#midm-20)
+  - [Mi:dm 3.0](#midm-20)
   - [Quickstart](#quickstart)
   - [Evaluation](#evaluation)
 - **Usage**
@@ -44,7 +44,7 @@
 
 ## Overview
 
-### Mi:dm 2.0
+### Mi:dm 3.0
 
 **Mi:dm 2.0** is a __"Korea-centric AI"__ model developed using KT's proprietary technology. The term __"Korea-centric AI"__ refers to a model that deeply internalizes the unique values, cognitive frameworks, and commonsense reasoning inherent to Korean society. It goes beyond simply processing or generating Korean text—it reflects a deeper understanding of the socio-cultural norms and values that define Korean society.
 
