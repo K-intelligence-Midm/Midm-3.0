@@ -10,9 +10,9 @@
 <br>
 
 <p align="center">
-  🤗 <a href="https://huggingface.co/collections/K-intelligence/mi-dm-20-6866406c301e5f45a6926af8">Mi:dm 3.0 Models</a> |
-  📜 <a href="./Mi_dm2_0__technical_report.pdf"> Mi:dm 2.0 Technical Report</a> |
-  📕 <a href="https://kode.kt.com/blog/article/3935">Mi:dm 2.0 Technical Blog</a>
+  🤗 <a href="https://openrouter.ai/kt/midm-k-3.0-pro">Mi:dm 3.0 Pro Model in openrouter</a> |
+  📜 <a href="./Mi_dm2_0__technical_report.pdf"> Mi:dm 3.0 Pro Technical Report</a> |
+  📕 <a href="https://kode.kt.com/blog/article/3935">Mi:dm 3.0 Pro Technical Blog</a>
 </p>
 
 
