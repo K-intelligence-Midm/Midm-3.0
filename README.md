@@ -11,7 +11,7 @@
 
 <p align="center">
   🤗 <a href="https://openrouter.ai/kt/midm-k-3.0-pro">Mi:dm 3.0 Pro Model in openrouter</a> |
-  📜 <a href="./Mi_dm2_0__technical_report.pdf"> Mi:dm 3.0 Pro Technical Report</a> |
+  📜 <a href="./[EN]KT_Midm3_0_Technical_Paper.pdf"> Mi:dm 3.0 Pro Technical Report</a> |
   📕 <a href="https://kode.kt.com/blog/article/3935">Mi:dm 3.0 Pro Technical Blog</a>
 </p>
 
