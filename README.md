@@ -570,7 +570,7 @@ Alternatively, you can manually download Mi:dm 2.0 model in GGUF format using `h
 
 #### Ollama
 
-We provide a guide for running Mi:dm 2.0 via [Ollama](https://ollama.com/) in our [Open WebUI tutorial](./tutorial/03_open-webui#-2-connect-midm-via-ollama). Once the setup is complete, you can run Mi:dm 2.0 using the following command:
+We provide a guide for running Mi:dm 2.0 via [Ollama](https://ollama.com/) in our [Open WebUI tutorial](https://github.com/K-intelligence-Midm/Midm-2.0/tree/main/tutorial/03_open-webui). Once the setup is complete, you can run Mi:dm 2.0 using the following command:
 ```bash
 ollama run midm-2.0:base
 ```
@@ -589,7 +589,7 @@ vllm serve K-intelligence/Midm-2.0-Base-Instruct
 #### With Function Calling
 
 For advanced function calling tasks, you can serve Mi:dm 2.0 with our own tool parser:
-1. Download and place [Mi:dm 2.0 parser file](./tutorial/03_open-webui/modelfile/midm_parser.py) in your working directory.
+1. Download and place [Mi:dm 2.0 parser file](https://github.com/K-intelligence-Midm/Midm-2.0/blob/main/tutorial/03_open-webui/modelfile/midm_parser.py) in your working directory.
 2. Run the following Docker command to launch the vLLM server with our custom parser file:
     ```bash
     docker run --rm -it --gpus all -p 8000:8000 \
@@ -617,15 +617,13 @@ We provide quantized variants of Mi:dm 2.0, including `Q8_0`, `Q4_K_M`, and `IQ4
 <br>
 
 ### Tutorials
-To help our end-users easily use Mi:dm 2.0, we have provided comprehensive tutorials on our [tutorial](./tutorial) page.
-We provide several examples to help you get started with Mi:dm 2.0 quickly and easily:
 
-| Tutorial                          | Description                                                                     | Link             |
-|-----------------------------------|---------------------------------------------------------------------------------|------------------|
-| 📘 Supervised Fine-Tuning         | Fine-tune Mi:dm 2.0 using `trl` and `SFTTrainer` with the SimpleQA-GenX2 dataset | [🔗](./tutorial/01_fine-tuning) |
-| 🎯 Inference with Mi:dm 2.0 Mini  | Run Mi:dm 2.0 Mini with optimal generation settings                              | [🔗](./tutorial/02_inference) |
-| 🧩 Plug Mi:dm 2.0 into Open WebUI | Integrate Mi:dm 2.0 with Open WebUI using Ollama and Explore MCP & RAG exercises | [🔗](./tutorial/03_open-webui) |
-| 🗺️ Mi:dm 2.0 Prompt Examples      | A collection of prompting examples and use cases across key tasks and domains    | [🔗](./tutorial/04_prompt_examples) |
+Explore the [Mi:dm K 3.0 Pro hands-on guides](./tutorial/README.md) to see how a model's decisions can drive work in an application. Both examples call Mi:dm K 3.0 Pro through OpenRouter.
+
+| Tutorial | What you can build |
+|---|---|
+| [Build a Sales Report with Mi:dm](./tutorial/demo-1-sales-report/README.md) | Generate an HTML report from a spreadsheet. Mi:dm selects an analysis and charts, then writes the report from figures computed by Python. |
+| [Build a Tool-Using Network Recovery Agent](./tutorial/demo-2-network-agent/README.md) | Build an agent that selects diagnostic tools, proposes a network change, and explains the results after approval and verification through a mock HTTP API. |
 
 <br>
 
