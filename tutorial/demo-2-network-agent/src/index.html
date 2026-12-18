@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Recovery Demo · 믿:음 K 3.0 Pro</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1418;--panel:#151f24;--line:#2b3b42;--text:#eff5f5;--muted:#a8b9bf;--accent:#75efd0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+main{max-width:1320px;margin:auto;padding:44px 24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:16px}
+strong{color:var(--accent)}
+small,.muted{color:var(--muted)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.15;letter-spacing:-.06em;margin:32px 0 12px}
+h2{font-size:19px;margin:0 0 14px}
+h3{font-size:16px;margin:0}
+p{margin:0 0 12px;overflow-wrap:anywhere}
+.layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:24px;align-items:start}
+.customer{display:grid;gap:16px;min-width:0}
+.view-heading{font-size:21px;margin:0}
+.backend{min-width:0;overflow:hidden;background:#101923;border:1px solid #35475e;border-radius:16px}
+.backend-header{padding:18px 20px;background:#182638;border-bottom:1px solid #35475e}
+.backend-header p{margin:4px 0 0;color:#b5c6de;font-size:14px}
+#backend-status{color:#b6d6ff;font-size:14px;text-align:right}
+#trace{padding:0 14px 14px}
+#trace>article{padding:12px;border:1px solid #293b52;background:#142031;border-radius:10px;min-width:0}
+.stage-track{display:grid;grid-template-columns:repeat(5,minmax(65px,1fr));gap:6px;overflow-x:auto;padding:4px}
+.stage-track li{min-width:0;padding:0;border:0}
+.stage-tile{display:grid;place-content:center;text-align:center;gap:3px;width:100%;min-height:60px;padding:6px 3px;border:1px solid var(--line);border-radius:8px;font-size:13px;white-space:nowrap}
+.stage-tile[aria-current="step"]{border-color:var(--accent)}
+.stage-tile small{font-size:11px;font-weight:400}
+#trace-stages{margin:10px}
+#trace-stages button[aria-pressed="true"]{background:#243b55;border-color:#75aaf0}
+#trace-stages button:disabled{cursor:default;opacity:.58}
+.trace-calls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:8px}
+.trace-call{min-width:0}
+#trace details{margin-top:8px;color:#b6d6ff;font-size:14px}
+#trace summary{cursor:pointer;overflow-wrap:anywhere}
+#trace article p{margin:6px 0 0}
+.trace-call{border-top:1px solid #293b52;padding-top:9px;margin-top:10px}
+.trace-call h4,.trace-decision h4{margin:0;font-size:13px;color:#b6d6ff}
+.trace-call code{font:13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+.trace-id{display:block;overflow-wrap:anywhere}
+.trace-response{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,monospace;background:#0d1622;color:var(--text);padding:10px;border-radius:8px;margin:6px 0 0}
+.trace-decision{border-left:2px solid #75aaf0;padding-left:10px;margin-top:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+aside{display:grid;align-content:start;gap:16px}
+.operation-track li{padding:0;border:0}
+.operation-panel{margin-top:14px}
+.operation-panel h3{margin-bottom:6px}
+.operation-message{margin:7px 0 0}
+.operation-track{grid-template-columns:repeat(4,minmax(80px,1fr))}
+ol{margin:0;padding:0;list-style:none}
+li{border-top:1px solid var(--line);padding:14px 0}
+li p{margin:8px 0 0;font-size:14px}
+.row,.metric,.actions{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.row small,.metric strong{white-space:nowrap}
+dt{color:var(--muted)}
+dd{margin:0;text-align:right}
+.metric{border-top:1px solid var(--line);padding:12px 0}
+.metric strong{font-size:20px}
+.actions{justify-content:flex-start;flex-wrap:wrap;margin-top:14px}
+button{font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:9px 15px;background:transparent;color:var(--text)}
+button.primary{background:var(--accent);color:#102522;border-color:transparent}
+button:focus-visible{outline:2px solid white;outline-offset:4px}
+#approval{padding:15px;border:1px solid #4b8d7c;border-radius:10px;margin-top:12px}
+#status{color:var(--accent)}
+@media(max-width:800px){main{padding:24px 16px}.layout{grid-template-columns:1fr}.panel{padding:16px}}
+.scope{margin-top:20px}
+.scope summary{cursor:pointer;font-weight:700}
+.scope summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.scope p{margin-top:14px}
+.scope table{width:100%;border-collapse:collapse;font-size:14px}
+.scope th,.scope td{text-align:left;vertical-align:top;padding:10px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.scope th{color:var(--text)}
+.scope td{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<header><b>믿:음</b><small>믿:음 K 3.0 Pro · Mock HTTP API</small></header>
+<h1>매장 인터넷 끊김 해결</h1>
+<p class="muted">매장 직원 · “오후마다 Wi-Fi가 끊기고 카드 결제 단말도 연결이 풀려요.”</p>
+<div class="layout">
+<section class="customer" aria-labelledby="customer-heading">
+<h2 class="view-heading" id="customer-heading">고객 서비스 화면</h2>
+<section class="panel" aria-labelledby="workflow">
+<div class="row"><h2 id="workflow">장애 처리 과정</h2><span id="status" role="status"></span></div>
+<ol id="steps" class="stage-track" aria-label="장애 처리 단계"></ol>
+<p id="error" role="alert"></p>
+<section id="approval" aria-labelledby="approval-heading" hidden>
+<h3 id="approval-heading">공유기 설정 변경 승인</h3>
+<p id="approval-copy"></p>
+</section>
+<section class="operation-panel" id="operation" aria-labelledby="operation-heading" hidden>
+<h3 id="operation-heading">설정 변경 및 복구 확인</h3>
+<ol class="stage-track operation-track" id="operation-steps"></ol>
+<p class="muted operation-message" id="operation-message" role="status"></p>
+</section>
+<div class="actions">
+<button class="primary" id="advance"></button>
+<button id="decline" hidden>승인 거절</button>
+<button id="reset" hidden>처음부터</button>
+</div>
+</section>
+<aside aria-label="측정 결과 및 고객 안내">
+<section class="panel">
+<h2>재진단 결과</h2>
+<p class="muted">시연용 측정값 · 동일 단말 및 측정 조건</p>
+<dl>
+<div class="metric"><dt>패킷 손실률</dt><dd id="loss">측정 전</dd></div>
+<div class="metric"><dt>평균 응답 시간</dt><dd id="latency">측정 전</dd></div>
+</dl>
+</section>
+<section class="panel">
+<h2>믿:음의 최종 답변</h2>
+<p id="reply" aria-live="polite"></p>
+</section>
+</aside>
+</section>
+<section class="backend" aria-labelledby="backend-heading">
+<div class="backend-header">
+<div class="row"><h2 class="view-heading" id="backend-heading">뒷단 실행 화면</h2><span id="backend-status"></span></div>
+<p>OpenRouter 믿:음 K 3.0 Pro · Mock HTTP API</p>
+<p id="backend-operation" hidden></p>
+</div>
+<ol id="trace-stages" class="stage-track" aria-label="실행 기록 단계 선택"></ol>
+<div id="trace"></div>
+</section>
+</div>
+<details class="panel scope" hidden>
+<summary>시연 범위 및 운영 연동</summary>
+<p><strong>실제 동작</strong> · OpenRouter의 믿:음이 도구 호출을 요청합니다. 로컬 서버가 Mock HTTP API를 실행하고 그 응답을 믿:음에 전달합니다.</p>
+<p><strong>시연용 데이터</strong> · 장비와 관측 데이터는 Mock 환경에 있습니다. 승인 후 Mock 장비에 믿:음이 제안한 채널이 적용되고, 재진단은 그 상태를 읽습니다.</p>
+<table aria-label="단계별 시연 동작과 운영 연동">
+<thead><tr><th scope="col">단계</th><th scope="col">현재 시연</th><th scope="col">실제 운영에 필요한 연동</th></tr></thead>
+<tbody>
+<tr><th scope="row">장애 진단</th><td>믿:음이 조회를 요청하면 Mock API가 예시 관측값 반환</td><td>가입 회선, 관리 장비, 지역망 장애 이력, 회선 진단 및 채널 관측값을 실시간 조회</td></tr>
+<tr><th scope="row">조치 승인</th><td>로컬 서버가 버튼에서 전달된 승인 여부 확인</td><td>서버가 고객 권한을 검증하고 장애 건, 대상 장비, 승인된 변경 내용과 유효시간을 기록</td></tr>
+<tr><th scope="row">설정 변경</th><td>승인 후 믿:음이 도구를 호출하면 Mock API가 장비 상태 변경</td><td>장비 관리 API로 승인된 설정을 적용하고, 장비에서 설정값을 다시 읽어 반영 확인</td></tr>
+<tr><th scope="row">정상화 검증</th><td>Mock API가 적용된 채널에 따라 재진단 값 반환</td><td>변경 후 동일 조건으로 재측정하고 결제 단말 재연결 확인. 서버가 확인한 결과에 따라 완료 상태 표시</td></tr>
+</tbody>
+</table>
+</details>
+</main>
+<script>
+const steps = [
+  '고객 환경 및 장애 이력 확인',
+  '장애 원인 추론 및 검증',
+  '해결 방안 판단',
+  '장애 해결 조치 실행',
+  '정상화 검증 및 결과 안내'
+];
+const shortLabels = ['환경 확인', '원인 검증', '방안 판단', '조치 실행', '정상화'];
+const results = [];
+let selectedTrace = 0;
+let pending = false;
+const get = id => document.getElementById(id);
+const advance = get('advance');
+const decline = get('decline');
+const reset = get('reset');
+let completed = 0;
+let declined = false;
+let approved = false;
+let failed = false;
+let operationPhase = 0;
+const operationLabels = ['변경 접수', '장비 적용', '단말 재연결', '재측정'];
+let operationNotice = null;
+function render() {
+  const done = completed === steps.length;
+  const held = results[2]?.action === 'HOLD';
+  const needsApproval = completed === 3 && !approved && !declined && !held;
+  advance.disabled = pending;
+  decline.disabled = pending;
+  get('status').textContent = pending ? '믿:음 응답 대기' : done ? '해결 완료' : held ? '추가 점검 필요' : declined ? '승인 거절' : failed ? '재시도 대기' :
+    needsApproval ? '고객 승인 대기' : completed === 0 ? '시작 대기' : '진행 중';
+  get('backend-status').textContent = get('status').textContent;
+  renderOperation();
+  renderTrack(get('steps'), false);
+  renderTrack(get('trace-stages'), true);
+  renderTrace();
+  get('approval').hidden = !needsApproval;
+  if (needsApproval) {
+    const {current_channel, target_channel} = results[2];
+    get('approval-copy').textContent = `매장 공유기 AP-01의 2.4GHz 채널을 ${current_channel}에서 ${target_channel}(으)로 변경합니다. 적용 중 Wi-Fi가 잠시 끊길 수 있습니다.`;
+  }
+  decline.hidden = !needsApproval;
+  advance.hidden = done || declined || held;
+  advance.textContent = pending ? '자동 진행 중' : needsApproval ? '승인하고 적용' :
+    failed ? '중단한 단계부터 재시도' : '진단 시작';
+  reset.hidden = !done && !declined && !held;
+  const baseline = results[1]?.calls.find(entry => entry.tool_name === 'diagnose_wifi')?.tool;
+  const verification = done ? results.at(-1).tool : null;
+  renderMetric(get('loss'), verification?.before_packet_loss_pct ?? baseline?.packet_loss_pct,
+    verification?.packet_loss_pct, '%');
+  renderMetric(get('latency'), verification?.before_avg_latency_ms ?? baseline?.avg_latency_ms,
+    verification?.avg_latency_ms, 'ms');
+  get('reply').textContent = done ?
+    results.at(-1).reply :
+    declined ? '고객이 승인을 거절해 공유기 설정을 변경하지 않았습니다.' : '조치 및 재진단 결과가 여기에 표시됩니다.';
+}
+function renderOperation() {
+  get('operation').hidden = !approved;
+  get('backend-operation').hidden = !approved;
+  if (!approved) return;
+  const notice = operationNotice?.phase === operationPhase ? operationNotice : null;
+  const message = notice?.text ?? '';
+  if (get('operation-message').textContent !== message) get('operation-message').textContent = message;
+  get('backend-operation').textContent = notice ? '믿:음 진행 안내 · ' + message + ' · ' + notice.id : '';
+  get('operation-steps').replaceChildren(...operationLabels.map((label, i) => {
+    const item = document.createElement('li');
+    const tile = document.createElement('div');
+    tile.className = 'stage-tile';
+    const state = document.createElement('small');
+    state.textContent = i < operationPhase ? '완료' : i === operationPhase && pending ? '진행 중' : '대기';
+    if (i === operationPhase && pending) tile.setAttribute('aria-current', 'step');
+    tile.append(label, state);
+    item.append(tile);
+    return item;
+  }));
+}
+async function pollOperation(runId) {
+  try {
+    const response = await fetch('/api/status/' + encodeURIComponent(runId), {cache: 'no-store'});
+    if (!response.ok) return;
+    const status = await response.json();
+    if (!pending || results[0]?.run_id !== runId || status.operation_phase < operationPhase) return;
+    if (status.operation_phase > operationPhase || status.operation_notice?.id !== operationNotice?.id) {
+      updateOperation(status);
+      renderOperation();
+    }
+  } catch {
+    // The step request handles connection errors and retry.
+  }
+}
+function updateOperation(status) {
+  operationPhase = Math.max(operationPhase, status.operation_phase ?? 0);
+  const notice = status.operation_notice;
+  if (notice?.phase === operationPhase) operationNotice = notice;
+}
+function renderMetric(target, before, after, unit) {
+  if (typeof after === 'number') {
+    const value = document.createElement('strong');
+    value.textContent = after + unit;
+    target.replaceChildren(typeof before === 'number' ? before + unit + ' → ' : '조치 후 ', value);
+  } else {
+    target.textContent = typeof before === 'number' ? '조치 전 ' + before + unit : '측정 전';
+  }
+}
+function renderTrack(target, interactive) {
+  target.replaceChildren(...shortLabels.map((label, i) => {
+    const item = document.createElement('li');
+    const tile = document.createElement(interactive ? 'button' : 'div');
+    tile.className = 'stage-tile';
+    tile.title = steps[i];
+    const state = document.createElement('small');
+    state.textContent = i < completed ? '완료' : i === completed && pending ? '진행 중' : '대기';
+    tile.append(label, state);
+    if (i === completed && pending) tile.setAttribute('aria-current', 'step');
+    if (interactive) {
+      tile.disabled = i > completed;
+      tile.setAttribute('aria-pressed', String(i === selectedTrace));
+      tile.onclick = () => {
+        selectedTrace = i;
+        renderTrack(target, true);
+        target.children[i].firstChild.focus();
+        renderTrace();
+      };
+    }
+    item.append(tile);
+    return item;
+  }));
+}
+function renderTrace() {
+  const item = document.createElement('article');
+  const title = document.createElement('h3');
+  title.textContent = steps[selectedTrace];
+  item.append(title);
+  const result = results[selectedTrace];
+  if (result) {
+    const candidates = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = '제공된 도구 ' + result.available_tools.length + '개';
+    const names = document.createElement('p');
+    names.textContent = result.available_tools.join(' · ');
+    candidates.append(summary, names);
+    item.append(candidates);
+    const calls = document.createElement('div');
+    calls.className = 'trace-calls';
+    for (const entry of result.calls) {
+      const call = document.createElement('section');
+      call.className = 'trace-call';
+      const callHeading = document.createElement('h4');
+      callHeading.textContent = '믿:음이 선택한 도구';
+      const name = document.createElement('code');
+      name.textContent = entry.tool_name;
+      const id = document.createElement('small');
+      id.className = 'trace-id';
+      id.textContent = '호출 ID · ' + entry.tool_call_id;
+
+      const api = document.createElement('details');
+      const request = document.createElement('summary');
+      request.textContent = 'Mock API 응답 · POST ' + entry.mock_path;
+      const response = document.createElement('pre');
+      response.className = 'trace-response';
+      response.textContent = JSON.stringify(entry.tool, null, 2);
+      api.append(request, response);
+      call.append(callHeading, name, id, api);
+      calls.append(call);
+    }
+    item.append(calls);
+    const decision = document.createElement('section');
+    decision.className = 'trace-decision';
+    const heading = document.createElement('h4');
+    heading.textContent = '믿:음 판단';
+    const reply = document.createElement('p');
+    reply.textContent = result.reply;
+    decision.append(heading, reply);
+    item.append(decision);
+  } else {
+    const hint = document.createElement('p');
+    hint.className = 'muted';
+    hint.textContent = pending && selectedTrace === completed ? '믿:음 응답과 API 실행 결과를 기다리고 있습니다.' : '이 단계의 실행 기록이 아직 없습니다.';
+    item.append(hint);
+  }
+  get('trace').replaceChildren(item);
+}
+advance.onclick = async () => {
+  if (pending || advance.hidden) return;
+  if (completed === 3) approved = true;
+  pending = true;
+  failed = false;
+  get('error').textContent = '';
+  render();
+  const poll = approved ? setInterval(() => pollOperation(results[0].run_id), 450) : null;
+  try {
+    const stopAt = approved ? steps.length : 3;
+    while (completed < stopAt) {
+      const response = await fetch('/api/step', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          stage: completed, approved, run_id: results[0]?.run_id,
+          approved_channel: approved ? results[2].target_channel : null
+        })
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error);
+      results.push(result);
+      updateOperation(result);
+      completed += 1;
+      selectedTrace = completed - 1;
+      render();
+    }
+  } catch (error) {
+    failed = true;
+    get('error').textContent = error instanceof TypeError
+      ? '로컬 시연 서버에 연결할 수 없습니다. 서버 연결이 복구되면 같은 버튼을 다시 눌러 주세요.'
+      : error.message;
+  } finally {
+    clearInterval(poll);
+    pending = false;
+    render();
+    (reset.hidden ? advance : reset).focus();
+  }
+};
+decline.onclick = () => { declined = true; get('error').textContent = ''; render(); reset.focus(); };
+reset.onclick = () => {
+  declined = false;
+  approved = false;
+  operationPhase = 0;
+  operationNotice = null;
+  failed = false;
+  completed = 0;
+  selectedTrace = 0;
+  results.length = 0;
+  get('error').textContent = '';
+  render();
+  advance.focus();
+};
+render();
+</script>
+</body>
+</html>

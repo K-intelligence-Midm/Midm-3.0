@@ -1,0 +1,16 @@
+# Track only the files included in the public example.
+/*
+!/.gitignore
+!/README.md
+!/RUN.md
+!/src/
+/src/*
+!/src/openrouter_client.py
+!/src/prompts.py
+!/src/server.py
+!/src/index.html
+!/src/network_api/
+/src/network_api/*
+!/src/network_api/__init__.py
+!/src/network_api/client.py
+!/src/network_api/mock.py
