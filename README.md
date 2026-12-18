@@ -666,4 +666,4 @@ Mi:dm 2.0 is licensed under the [MIT License](./LICENSE).
 -->
 
 ### Contact 
-Mi:dm 2.0 Technical Inquiries: midm-llm@kt.com
+Technical Inquiries: midm-llm@kt.com
