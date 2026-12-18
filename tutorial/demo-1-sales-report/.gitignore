@@ -1,0 +1,18 @@
+# Track only the files included in the public example.
+/*
+!/.gitignore
+!/README.md
+!/RUN.md
+!/src/
+/src/*
+!/src/chart_template.py
+!/src/extra_analysis.py
+!/src/openrouter_client.py
+!/src/pilot.py
+!/src/prompts.py
+!/src/web.py
+!/requirements.txt
+!/samples/
+/samples/*
+!/samples/sample_sales.xlsx
+!/samples/sample_sales_detailed.xlsx
