@@ -56,6 +56,13 @@ budget.
 
 ### Evaluation
 
+<p align="center">
+  <br>
+  <picture>
+    <img src="./assets/figure10.png" width="50%">
+  </picture>
+</p>
+
 #### Internal evaluation on selected English and Korean benchmarks.
 <p><sub>Scores based on sampled subsets serve as a reference for relative model comparisons and may differ from those obtained on the full evaluation sets. Bold and underlined scores denote first and second place among Korean models with available results. A dash indicates an unavailable score. † The Solar-Pro-4 result on LiveCodeBench V6 comes from a separate internal evaluation.</sub></p>
 
