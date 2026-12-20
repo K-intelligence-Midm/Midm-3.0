@@ -19,25 +19,19 @@
 ## News 📢
 
 - 🔧`2026/11/30`: Released Mi:dm K 3.0 Pro Model🤗.
+- `2026/12/22`: Mi:dm K 3.0 Pro Technical Report Open🤗.
 
 <br>
 
 ## Table of Contents
 
 - **Overview**
-  - [Mi:dm 3.0](#midm-20)
-  - [Quickstart](#quickstart)
+  - [Mi:dm 3.0](#midm-30)
   - [Evaluation](#evaluation)
 - **Usage**
-  - [Run on Your Local Machine](#run-on-your-local-machine)
-    - [llama.cpp](#llamacpp)
-    - [LM Studio](#lm-studio)
-    - [Ollama](#ollama)
-  - [Deployment](#deployment)
   - [Tutorials](#tutorials)
 - **More Information**
   - [Limitation](#limitation)
-  - [License](#license)
   - [Contact](#contact)
 
 <br>
@@ -46,69 +40,17 @@
 
 ### Mi:dm 3.0
 
-**Mi:dm 2.0** is a __"Korea-centric AI"__ model developed using KT's proprietary technology. The term __"Korea-centric AI"__ refers to a model that deeply internalizes the unique values, cognitive frameworks, and commonsense reasoning inherent to Korean society. It goes beyond simply processing or generating Korean text—it reflects a deeper understanding of the socio-cultural norms and values that define Korean society.
+**Mi:dm 3.0** 
+We designate Mi:dm K 3.0 Pro around three priorities: work capability, usability in Korean, and
+reasoning eﬀiciency. The model should be able to reason through complex problems posed in Ko-
+rean and use tools across different environments to complete tasks within a given time and compute
+budget.
 
-Mi:dm 2.0 is released in two versions:
-
-- **Mi:dm 2.0 Base**  
-  An 11.5B parameter dense model designed to balance model size and performance.  
-  It extends an 8B-scale model by applying the Depth-up Scaling (DuS) method, making it suitable for real-world applications that require both performance and versatility.
-
-- **Mi:dm 2.0 Mini**  
-  A lightweight 2.3B parameter dense model optimized for on-device environments and systems with limited GPU resources. It was derived from the Base model through pruning and distillation to enable compact deployment.
+- **Mi:dm 3.0 Pro**  
+  An 120B parameter MoE model. It's a foundation model for solving complex problems and carrying outpractical tasks in Korean. 
 
 >[!Note]
 > Neither the pre-training nor the post-training data includes KT users' data.
-
-<br>
-
-### Quickstart
-
-Here is the code snippet to run conversational inference with the model:
-
-```python
-import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig
-
-model_name = "K-intelligence/Midm-2.0-Mini-Instruct"
-
-model = AutoModelForCausalLM.from_pretrained(
-    model_name,
-    torch_dtype=torch.bfloat16,
-    trust_remote_code=True,
-    device_map="auto"
-)
-tokenizer = AutoTokenizer.from_pretrained(model_name)
-generation_config = GenerationConfig.from_pretrained(model_name)
-
-prompt = "KT에 대해 소개해줘"
-
-# message for inference
-messages = [
-    {"role": "system", 
-     "content": "Mi:dm(믿:음)은 KT에서 개발한 AI 기반 어시스턴트이다."},
-    {"role": "user", "content": prompt}
-]
-
-input_ids = tokenizer.apply_chat_template(
-    messages,
-    tokenize=True,
-    add_generation_prompt=True,
-    return_tensors="pt"
-)
-
-output = model.generate(
-    input_ids.to("cuda"),
-    generation_config=generation_config,
-    eos_token_id=tokenizer.eos_token_id,
-    max_new_tokens=128,
-    do_sample=False,
-)
-print(tokenizer.decode(output[0]))
-```
-
-> [!NOTE]
-> The `transformers` library should be version `4.45.0` or higher.
 
 <br>
 
@@ -496,124 +438,6 @@ print(tokenizer.decode(output[0]))
 
 ## Usage
 
-### Run on Your Local Machine
-
-#### llama.cpp
-
-We assume that you have installed [llama.cpp](https://github.com/ggml-org/llama.cpp).
-
-1. Download Mi:dm 2.0 model in GGUF format from our Hugging Face repository.
-    ```
-    huggingface-cli download K-intelligence/Midm-2.0-Base-Instruct-GGUF \
-        --include "Midm-2.0-Base-Instruct-GGUF-BF16.gguf" \
-        --local-dir .
-    ```
-
-2. To run the model, use the command below:
-
-    **llama-cli**
-    ```
-    MODEL_PATH=./Midm-2.0-Base-Instruct-GGUF-BF16.gguf
-    
-    llama-cli \
-        -m ${MODEL_PATH} \
-        -p "KT에 대해 소개해줘" \ # customize your prompt here
-        --temp 0.7
-    ```
-
-    **llama-server**
-    ```
-    python3 -m llama_cpp.server \
-      --model ${MODEL_PATH} \
-    ```
-
-#### LM Studio
-
-You can easily use Mi:dm 2.0 in **LM Studio** with just a few clicks.
-1. Install [LM Studio](https://lmstudio.ai/).
-2. In **Discover** tab of LM Studio, search for and download the model.
-Alternatively, you can manually download Mi:dm 2.0 model in GGUF format using `huggingface-cli`.
-    ```bash
-    huggingface-cli download K-intelligence/Midm-2.0-Base-Instruct-GGUF \
-        --include "Midm-2.0-Base-Instruct-GGUF-BF16.gguf" \
-        --local-dir .
-    ```
-    If you downloaded the model manually, move the file to the LM Studio model directory (~/.lmstudio/models/) with the following structure:
-    ```
-    ~/.lmstudio/models/
-    └── midm/
-        └── midm-2.0-base/
-            └── Midm-2.0-Base-Instruct-GGUF-BF16.gguf
-    ```
-3. In **Chat** tab, run the model in conversational mode.
-4. To use OpenAI-compatible API endpoints, start the server from **Developer** tab.
-5. To connect Mi:dm 2.0 with the MCP (Model Context Protocol) server for tool usage, go to **Chat** tab in LM Studio and update **Program** settings by adding or modifying the `mcp.json` file as follows:
-    ```json
-       {
-         "mcpServers": {
-           "server-time": {
-             "command": "uvx",
-             "args": [
-               "mcp-server-time",
-               "--local-timezone=Asia/Seoul"
-             ]
-           },
-           "ddg-search": {
-             "command": "uvx",
-             "args": [
-               "duckduckgo-mcp-server"
-             ]
-           }
-         }
-       }
-    ```
-
-#### Ollama
-
-We provide a guide for running Mi:dm 2.0 via [Ollama](https://ollama.com/) in our [Open WebUI tutorial](https://github.com/K-intelligence-Midm/Midm-2.0/tree/main/tutorial/03_open-webui). Once the setup is complete, you can run Mi:dm 2.0 using the following command:
-```bash
-ollama run midm-2.0:base
-```
-
-<br>
-
-### Deployment
-
-#### Basic Serving
-
-To serve Mi:dm 2.0 using [vLLM](https://github.com/vllm-project/vllm)(`>=0.8.0`) with an OpenAI-compatible API:
-```bash
-vllm serve K-intelligence/Midm-2.0-Base-Instruct
-```
-
-#### With Function Calling
-
-For advanced function calling tasks, you can serve Mi:dm 2.0 with our own tool parser:
-1. Download and place [Mi:dm 2.0 parser file](https://github.com/K-intelligence-Midm/Midm-2.0/blob/main/tutorial/03_open-webui/modelfile/midm_parser.py) in your working directory.
-2. Run the following Docker command to launch the vLLM server with our custom parser file:
-    ```bash
-    docker run --rm -it --gpus all -p 8000:8000 \
-        -e HUGGING_FACE_HUB_TOKEN="<YOUR_HUGGINGFACE_TOKEN>" \
-        -v "$(pwd)/midm_parser.py:/custom/midm_parser.py" \
-        vllm/vllm-openai:v0.11.0 \
-        --model K-intelligence/Midm-2.0-Base-Instruct \
-        --enable-auto-tool-choice \
-        --tool-parser-plugin /custom/midm_parser.py \
-        --tool-call-parser midm-parser \
-        --host 0.0.0.0
-    ```
-
->[!Note]
-> This setup is compatible with `vllm/vllm-openai:v0.8.0` and later, but we strongly recommend using `v0.11.0` for optimal stability and compatibility with our parser.
-
-<br>
-
-<!--
-### Quantization
-
-We provide quantized variants of Mi:dm 2.0, including `Q8_0`, `Q4_K_M`, and `IQ4_XS` in [Mi:dm 2.0 collection]().
--->
-
 <br>
 
 ### Tutorials
@@ -631,17 +455,10 @@ Explore the [Mi:dm K 3.0 Pro hands-on guides](./tutorial/README.md) to see how a
 
 ### Limitation
 
-* The training data for both Mi:dm 2.0 models consists primarily of English and Korean. Understanding and generation in other languages are not guaranteed.
+* The training data for both Mi:dm 3.0 models consists primarily of English, Korean, Japanese and Chinese. Understanding and generation in other languages are not guaranteed.
   
-* The model is not guaranteed to provide reliable advice in fields that require professional expertise, such as law, medicine, or finance.
-
 * Researchers have made efforts to exclude unethical content from the training data — such as profanity, slurs, bias, and discriminatory language. However, despite these efforts, the model may still produce inappropriate expressions or factual inaccuracies.
 
-<br>
-
-### License
-
-Mi:dm 2.0 is licensed under the [MIT License](./LICENSE).
 
 <br>
  
