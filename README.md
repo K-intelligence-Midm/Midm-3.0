@@ -64,7 +64,6 @@ budget.
 </p>
 
 #### Internal evaluation on selected English and Korean benchmarks.
-<p><sub>Scores based on sampled subsets serve as a reference for relative model comparisons and may differ from those obtained on the full evaluation sets. Bold and underlined scores denote first and second place among Korean models with available results. A dash indicates an unavailable score. † The Solar-Pro-4 result on LiveCodeBench V6 comes from a separate internal evaluation.</sub></p>
 
 <table>
   <thead>
@@ -81,6 +80,7 @@ budget.
     <tr><td><b>Mi:dm K 3.0 Pro</b></td><td align="center"><b>79.42</b></td><td align="center">85.08</td><td align="center"><u>83.33</u></td><td align="center"><u>93.33</u></td><td align="center"><b>98.48</b></td><td align="center"><b>91.08</b></td><td align="center"><u>93.10</u></td><td align="center"><u>97.44</u></td><td align="center">80.00</td><td align="center"><b>100.00</b></td><td align="center"><u>31.25</u></td><td align="center"><u>93.33</u></td><td align="center"><u>92.19</u></td></tr>
   </tbody>
 </table>
+<p><sub>Scores based on sampled subsets serve as a reference for relative model comparisons and may differ from those obtained on the full evaluation sets. Bold and underlined scores denote first and second place among Korean models with available results. A dash indicates an unavailable score. † The Solar-Pro-4 result on LiveCodeBench V6 comes from a separate internal evaluation.</sub></p>
 
 #### Reasoning, coding, long-context, and agentic benchmarks.
 <table>
