@@ -56,134 +56,23 @@ budget.
 
 ### Evaluation
 
-#### Korean
+#### Internal evaluation on selected English and Korean benchmarks.
+<p><sub>Scores based on sampled subsets serve as a reference for relative model comparisons and may differ from those obtained on the full evaluation sets. Bold and underlined scores denote first and second place among Korean models with available results. A dash indicates an unavailable score. † The Solar-Pro-4 result on LiveCodeBench V6 comes from a separate internal evaluation.</sub></p>
 
-<!-- first half table-->
 <table>
-<tr>
-  <th rowspan="2">Model</th>
-  <th colspan="5" align="center">Society & Culture</th>
-  <th colspan="3" align="center">General Knowledge</th>
-  <th colspan="3" align="center">Instruction Following</th>
-</tr>
-<tr>
-  <th align="center">K-Refer<sup>*</sup></th>
-  <th align="center">K-Refer-Hard<sup>*</sup></th>
-  <th align="center">Ko-Sovereign<sup>*</sup></th>
-  <th align="center">HAERAE</th>
-  <th align="center">Avg.</th>
-  <th align="center">KMMLU</th>
-  <th align="center">Ko-Sovereign<sup>*</sup></th>
-  <th align="center">Avg.</th>
-  <th align="center">Ko-IFEval</th>
-  <th align="center">Ko-MTBench</th>
-  <th align="center">Avg.</th>
-</tr>
-
-<!-- Small Models -->
-<tr>
-  <td><strong>Qwen3-4B</strong></td>
-  <td align="center">53.6</td>
-  <td align="center">42.9</td>
-  <td align="center">35.8</td>
-  <td align="center">50.6</td>
-  <td align="center">45.7</td>
-  <td align="center"><strong>50.6</strong></td>
-  <td align="center"><strong>42.5</strong></td>
-  <td align="center"><strong>46.5</strong></td>
-  <td align="center"><strong>75.9</strong></td>
-  <td align="center">63.0</td>
-  <td align="center">69.4</td>
-</tr>
-<tr>
-  <td><strong>Exaone-3.5-2.4B-inst</strong></td>
-  <td align="center">64.0</td>
-  <td align="center"><strong>67.1</strong></td>
-  <td align="center"><strong>44.4</strong></td>
-  <td align="center">61.3</td>
-  <td align="center"><strong>59.2</strong></td>
-  <td align="center">43.5</td>
-  <td align="center">42.4</td>
-  <td align="center">43.0</td>
-  <td align="center">65.4</td>
-  <td align="center"><u>74.0</u></td>
-  <td align="center">68.9</td>
-</tr>
-<tr>
-  <td><strong>Mi:dm 2.0-Mini-inst</strong></td>
-  <td align="center"><u>66.4</u></td>
-  <td align="center">61.4</td>
-  <td align="center">36.7</td>
-  <td align="center"><u>70.8</u></td>
-  <td align="center">58.8</td>
-  <td align="center">45.1</td>
-  <td align="center">42.4</td>
-  <td align="center">43.8</td>
-  <td align="center"><u>73.3</u></td>
-  <td align="center"><strong>74.0</strong></td>
-  <td align="center"><strong>73.6</strong></td>
-</tr>
-
-<!-- Spacer row -->
-<tr><td colspan="13"> </td></tr>
-
-<!-- Large Models -->
-<tr>
-  <td><strong>Qwen3-14B</strong></td>
-  <td align="center"><u>72.4</u></td>
-  <td align="center">65.7</td>
-  <td align="center"><u>49.8</u></td>
-  <td align="center">68.4</td>
-  <td align="center">64.1</td>
-  <td align="center"><u>55.4</u></td>
-  <td align="center"><u>54.7</u></td>
-  <td align="center"><u>55.1</u></td>
-  <td align="center"><strong>83.6</strong></td>
-  <td align="center">71</td>
-  <td align="center"><u>77.3</u></td>
-</tr>
-<tr>
-  <td><strong>Llama-3.1-8B-inst</strong></td>
-  <td align="center">43.2</td>
-  <td align="center">36.4</td>
-  <td align="center">33.8</td>
-  <td align="center">49.5</td>
-  <td align="center">40.7</td>
-  <td align="center">33.0</td>
-  <td align="center">36.7</td>
-  <td align="center">34.8</td>
-  <td align="center">60.1</td>
-  <td align="center">57</td>
-  <td align="center">58.5</td>
-</tr>
-<tr>
-  <td><strong>Exaone-3.5-7.8B-inst</strong></td>
-  <td align="center">71.6</td>
-  <td align="center"><u>69.3</u></td>
-  <td align="center">46.9</td>
-  <td align="center"><u>72.9</u></td>
-  <td align="center"><u>65.2</u></td>
-  <td align="center">52.6</td>
-  <td align="center">45.6</td>
-  <td align="center">49.1</td>
-  <td align="center">69.1</td>
-  <td align="center"><u>79.6</u></td>
-  <td align="center">74.4</td>
-</tr>
-<tr>
-  <td><strong>Mi:dm 2.0-Base-inst</strong></td>
-  <td align="center"><strong>89.6</strong></td>
-  <td align="center"><strong>86.4</strong></td>
-  <td align="center"><strong>56.3</strong></td>
-  <td align="center"><strong>81.5</strong></td>
-  <td align="center"><strong>78.4</strong></td>
-  <td align="center"><strong>57.3</strong></td>
-  <td align="center"><strong>58.0</strong></td>
-  <td align="center"><strong>57.7</strong></td>
-  <td align="center"><u>82</u></td>
-  <td align="center"><strong>89.7</strong></td>
-  <td align="center"><strong>85.9</strong></td>
-</tr>
+  <thead>
+    <tr><th>Model</th><th colspan="8" align="center">English</th><th colspan="5" align="center">Korean</th></tr>
+    <tr><th>Benchmark</th><th align="center">IFBench</th><th align="center">MMLU-Pro</th><th align="center">GPQA-Diamond</th><th align="center">AIME 2025</th><th align="center">MATH-Hard</th><th align="center">LiveCodeBench V6</th><th align="center">HumanEval</th><th align="center">MBPP</th><th align="center">KMMLU</th><th align="center">K-Referential</th><th align="center">HRMCR</th><th align="center">AIME 2025</th><th align="center">HRM8K</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Nemotron 3 Super</td><td align="center">65.24</td><td align="center">83.29</td><td align="center">80.00</td><td align="center">96.67</td><td align="center">97.73</td><td align="center">81.22</td><td align="center">93.10</td><td align="center">97.44</td><td align="center">75.01</td><td align="center">92.86</td><td align="center">37.50</td><td align="center">86.67</td><td align="center">87.69</td></tr>
+    <tr><td>Qwen3.8-Flash</td><td align="center">74.68</td><td align="center">87.41</td><td align="center">88.33</td><td align="center">100.00</td><td align="center">98.11</td><td align="center">79.81</td><td align="center">96.55</td><td align="center">94.87</td><td align="center">82.32</td><td align="center">100.00</td><td align="center">46.88</td><td align="center">100.00</td><td align="center">93.31</td></tr>
+    <tr><td colspan="14"><b>Models developed in Korea</b></td></tr>
+    <tr><td>A.X-K2</td><td align="center">70.72</td><td align="center">81.71</td><td align="center">66.67</td><td align="center">83.33</td><td align="center">96.21</td><td align="center">65.73</td><td align="center"><u>93.10</u></td><td align="center">–</td><td align="center"><b>83.62</b></td><td align="center"><b>100.00</b></td><td align="center">28.12</td><td align="center">80.00</td><td align="center">84.75</td></tr>
+    <tr><td>Solar-Open2</td><td align="center"><u>73.88</u></td><td align="center"><u>85.12</u></td><td align="center">78.33</td><td align="center"><b>96.67</b></td><td align="center"><u>98.11</u></td><td align="center"><u>90.14</u></td><td align="center"><b>96.55</b></td><td align="center"><b>98.72</b></td><td align="center"><u>82.92</u></td><td align="center">96.43</td><td align="center"><b>34.38</b></td><td align="center"><b>100.00</b></td><td align="center"><b>93.12</b></td></tr>
+    <tr><td>Solar-Pro-4</td><td align="center">70.83</td><td align="center"><b>85.62</b></td><td align="center"><b>85.00</b></td><td align="center">90.00</td><td align="center">97.73</td><td align="center">83.04<sup>†</sup></td><td align="center"><u>93.10</u></td><td align="center"><u>97.44</u></td><td align="center">81.19</td><td align="center">98.21</td><td align="center"><u>31.25</u></td><td align="center">86.67</td><td align="center">89.00</td></tr>
+    <tr><td><b>Mi:dm K 3.0 Pro</b></td><td align="center"><b>79.42</b></td><td align="center">85.08</td><td align="center"><u>83.33</u></td><td align="center"><u>93.33</u></td><td align="center"><b>98.48</b></td><td align="center"><b>91.08</b></td><td align="center"><u>93.10</u></td><td align="center"><u>97.44</u></td><td align="center">80.00</td><td align="center"><b>100.00</b></td><td align="center"><u>31.25</u></td><td align="center"><u>93.33</u></td><td align="center"><u>92.19</u></td></tr>
+  </tbody>
 </table>
 
 <!-- second half table-->
