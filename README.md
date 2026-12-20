@@ -59,7 +59,7 @@ budget.
 <p align="center">
   <br>
   <picture>
-    <img src="./assets/figure10.png" width="50%">
+    <img src="./assets/figure10.png" width="80%">
   </picture>
 </p>
 
