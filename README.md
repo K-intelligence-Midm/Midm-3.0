@@ -75,253 +75,89 @@ budget.
   </tbody>
 </table>
 
-<!-- second half table-->
+#### Reasoning, coding, long-context, and agentic benchmarks.
 <table>
-<tr>
-  <th rowspan="2" align="center">Model</th>
-  <th colspan="5" align="center">Comprehension</th>
-  <th colspan="5" align="center">Reasoning</th>
-</tr>
-<tr>
-  <th align="center">K-Prag<sup>*</sup></th>
-  <th align="center">K-Refer-Hard<sup>*</sup></th>
-  <th align="center">Ko-Best</th>
-  <th align="center">Ko-Sovereign<sup>*</sup></th>
-  <th align="center">Avg.</th>
-  <th align="center">Ko-Winogrande</th>
-  <th align="center">Ko-Best</th>
-  <th align="center">LogicKor</th>
-  <th align="center">HRM8K</th>
-  <th align="center">Avg.</th>
-</tr>
-
-<!-- Small Models -->
-<tr>
-  <td><strong>Qwen3-4B</strong></td>
-  <td align="center"><strong>73.9<strong></td>
-  <td align="center">56.7</td>
-  <td align="center"><strong>91.5</strong></td>
-  <td align="center"><strong>43.5</strong></td>
-  <td align="center"><strong>66.6</strong></td>
-  <td align="center"><strong>67.5</strong></td>
-  <td align="center"><strong>69.2</strong></td>
-  <td align="center">5.6</td>
-  <td align="center"><strong>56.7</strong></td>
-  <td align="center"><strong>43.8</strong></td>
-</tr>
-<tr>
-  <td><strong>Exaone-3.5-2.4B-inst</strong></td>
-  <td align="center">68.7</td>
-  <td align="center"><strong>58.5</strong></td>
-  <td align="center"><u>87.2</u></td>
-  <td align="center">38.0</td>
-  <td align="center"><u>62.5</u></td>
-  <td align="center">60.3</td>
-  <td align="center">64.1</td>
-  <td align="center">7.4</td>
-  <td align="center">38.5</td>
-  <td align="center">36.7</td>
-</tr>
-<tr>
-  <td><strong>Mi:dm 2.0-Mini-inst</strong></td>
-  <td align="center">69.5</td>
-  <td align="center">55.4</td>
-  <td align="center">80.5</td>
-  <td align="center">42.5</td>
-  <td align="center">61.9</td>
-  <td align="center"><u>61.7</u></td>
-  <td align="center"><u>64.5</u></td>
-  <td align="center"><strong>7.7</strong></td>
-  <td align="center"><u>39.9</u></td>
-  <td align="center"><u>37.4</u></td>
-</tr>
-
-<!-- Visual Spacer -->
-<tr><td colspan="11"> </td></tr>
-
-<!-- Large Models -->
-<tr>
-  <td><strong>Qwen3-14B</strong></td>
-  <td align="center"><strong>86.7</strong></td>
-  <td align="center"><strong>74.0</strong></td>
-  <td align="center">93.9</td>
-  <td align="center">52.0</td>
-  <td align="center"><strong>76.8</strong></td>
-  <td align="center"><strong>77.2</strong></td>
-  <td align="center"><strong>75.4</strong></td>
-  <td align="center">6.4</td>
-  <td align="center"><strong>64.5</strong></td>
-  <td align="center"><strong>48.8</strong></td>
-</tr>
-<tr>
-  <td><strong>Llama-3.1-8B-inst</strong></td>
-  <td align="center">59.9</td>
-  <td align="center">48.6</td>
-  <td align="center">77.4</td>
-  <td align="center">31.5</td>
-  <td align="center">51.5</td>
-  <td align="center">40.1</td>
-  <td align="center">26.0</td>
-  <td align="center">2.4</td>
-  <td align="center">30.9</td>
-  <td align="center">19.8</td>
-</tr>
-<tr>
-  <td><strong>Exaone-3.5-7.8B-inst</strong></td>
-  <td align="center"><u>73.5</u></td>
-  <td align="center"><u>61.9</u></td>
-  <td align="center"><u>92.0</u></td>
-  <td align="center">44.0</td>
-  <td align="center">67.2</td>
-  <td align="center">64.6</td>
-  <td align="center">60.3</td>
-  <td align="center"><strong>8.6</strong></td>
-  <td align="center">49.7</td>
-  <td align="center">39.5</td>
-</tr>
-<tr>
-  <td><strong>Mi:dm 2.0-Base-inst</strong></td>
-  <td align="center"><u>86.5</u></td>
-  <td align="center"><u>70.8</u></td>
-  <td align="center"><strong>95.2</strong></td>
-  <td align="center"><strong>53.0</strong></td>
-  <td align="center"><u>76.1</u></td>
-  <td align="center"><u>75.1</u></td>
-  <td align="center"><u>73.0</u></td>
-  <td align="center"><strong>8.6</strong></td>
-  <td align="center"><u>52.9</u></td>
-  <td align="center"><u>44.8</u></td>
-</tr>
+  <thead>
+    <tr><th>Model</th><th colspan="3" align="center">Reasoning and coding</th><th colspan="1" align="center">Long Context</th><th colspan="5" align="center">Agentic capabilities</th></tr>
+    <tr><th>Metric</th><th align="center">HLE-Diamond<sup>†</sup></th><th align="center">HLE</th><th align="center">SciCode</th><th align="center">AA-LCR</th><th align="center">Terminal-Bench 4.1<sup>†</sup></th><th align="center">AutomationBench-AA<sup>†</sup></th><th align="center">τ<sup>3</sup>-Banking</th><th align="center">Orchestration Bench (KO)</th><th align="center">Function call (KO)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td colspan="10"><b>Global frontier models</b></td></tr>
+    <tr><td>Nemotron 3 Super</td><td align="center">5%</td><td align="center">18.4<sup>∗</sup></td><td align="center">34.7<sup>∗</sup></td><td align="center">59.0</td><td align="center">0%</td><td align="center">4%</td><td align="center">10.3</td><td align="center">76.8<sup>∗</sup></td><td align="center">87.4<sup>∗</sup></td></tr>
+    <tr><td>Qwen3.8-Flash</td><td align="center">–</td><td align="center">35.0<sup>∗</sup></td><td align="center">51.4<sup>∗</sup></td><td align="center">69.0</td><td align="center">–</td><td align="center">–</td><td align="center">22.7</td><td align="center">70.6</td><td align="center">44.0<sup>∗</sup></td></tr>
+    <tr><td colspan="10"><b>Models developed in Korea</b></td></tr>
+    <tr><td>A.X-K2</td><td align="center"><u>9%</u></td><td align="center">20.7<sup>∗</sup></td><td align="center">38.5<sup>∗</sup></td><td align="center">29.0<sup>∗</sup></td><td align="center"><u>0%</u></td><td align="center">2%</td><td align="center">3.7<sup>∗</sup></td><td align="center">52.3<sup>∗</sup></td><td align="center">62.0<sup>∗</sup></td></tr>
+    <tr><td>Solar-Open2</td><td align="center">–</td><td align="center"><b>26.9</b><sup>∗</sup></td><td align="center">42.7</td><td align="center">64.0</td><td align="center">–</td><td align="center">–</td><td align="center"><b>18.6</b></td><td align="center"><b>75.5</b><sup>∗</sup></td><td align="center">72.9<sup>∗</sup></td></tr>
+    <tr><td>Solar-Pro-4</td><td align="center">5%</td><td align="center">16.4<sup>∗</sup></td><td align="center"><b>43.8</b></td><td align="center"><u>68.0</u></td><td align="center"><u>0%</u></td><td align="center"><u>14%</u></td><td align="center">17.5</td><td align="center">61.0<sup>∗</sup></td><td align="center"><u>73.6</u><sup>∗</sup></td></tr>
+    <tr><td><b>Mi:dm K 3.0 Pro</b></td><td align="center"><b>11%</b></td><td align="center"><u>25.1</u></td><td align="center"><b>43.8</b></td><td align="center"><b>69.0</b></td><td align="center"><b>2%</b></td><td align="center"><b>20%</b></td><td align="center"><b>18.6</b></td><td align="center"><u>67.4</u></td><td align="center"><b>80.2</b></td></tr>
+  </tbody>
 </table>
 
-`*` indicates KT proprietary evaluation resources.
+<p><sub>Among Korean models with scores, bold indicates first place and underlining second. † Published by Artificial Analysis. Other scores come from internal evaluations. ∗ Statistically significant difference from Mi:dm K 3.0 Pro. A dash indicates an unavailable score.</sub></p>
 
 <br>
 
 
-#### English
-
-
+#### Human evaluation of artifact generation, planning, search, and code commenting.
 <table>
-<tr>
-  <th rowspan="2" align="center">Model</th>
-  <th align="center">Instruction</th>
-  <th colspan="4" align="center">Reasoning</th>
-  <th align="center">Math</th>
-  <th align="center">Coding</th>
-  <th colspan="3" align="center">General Knowledge</th>
-</tr>
-<tr>
-  <th align="center">IFEval</th>
-  <th align="center">BBH</th>
-  <th align="center">GPQA</th>
-  <th align="center">MuSR</th>
-  <th align="center">Avg.</th>
-  <th align="center">GSM8K</th>
-  <th align="center">MBPP+</th>
-  <th align="center">MMLU-pro</th>
-  <th align="center">MMLU</th>
-  <th align="center">Avg.</th>
-</tr>
-
-<!-- Small Models -->
-<tr>
-  <td><strong>Qwen3-4B</strong></td>
-  <td align="center"><u>79.7</u></td>
-  <td align="center"><strong>79.0</strong></td>
-  <td align="center"><u>39.8</u></td>
-  <td align="center"><strong>58.5</strong></td>
-  <td align="center"><strong>59.1</strong></td>
-  <td align="center"><strong>90.4</strong></td>
-  <td align="center"><u>62.4</u></td>
-  <td align="center">-</td>
-  <td align="center"><strong>73.3</strong></td>
-  <td align="center"><strong>73.3</strong></td>
-</tr>
-<tr>
-  <td><strong>Exaone-3.5-2.4B-inst</strong></td>
-  <td align="center"><strong>81.1</strong></td>
-  <td align="center">46.4</td>
-  <td align="center">28.1</td>
-  <td align="center">49.7</td>
-  <td align="center">41.4</td>
-  <td align="center"><u>82.5</u></td>
-  <td align="center">59.8</td>
-  <td align="center">-</td>
-  <td align="center">59.5</td>
-  <td align="center">59.5</td>
-</tr>
-<tr>
-  <td><strong>Mi:dm 2.0-Mini-inst</strong></td>
-  <td align="center">73.6</td>
-  <td align="center"><u>44.5</u></td>
-  <td align="center">26.6</td>
-  <td align="center"><u>51.7</u></td>
-  <td align="center"><u>40.9</u></td>
-  <td align="center">83.1</td>
-  <td align="center"><strong>60.9</strong></td>
-  <td align="center">-</td>
-  <td align="center">56.5</td>
-  <td align="center">56.5</td>
-</tr>
-
-<tr><td colspan="11">&nbsp;</td></tr>
-
-<!-- Large Models -->
-<tr>
-  <td><strong>Qwen3-14B</strong></td>
-  <td align="center"><u>83.9</u></td>
-  <td align="center"><strong>83.4</strong></td>
-  <td align="center"><strong>49.8</strong></td>
-  <td align="center"><strong>57.7</strong></td>
-  <td align="center"><strong>63.6</strong></td>
-  <td align="center">88.0</td>
-  <td align="center">73.4</td>
-  <td align="center"><strong>70.5</strong></td>
-  <td align="center"><strong>82.7</strong></td>
-  <td align="center"><strong>76.6</strong></td>
-</tr>
-<tr>
-  <td><strong>Llama-3.1-8B-inst</strong></td>
-  <td align="center">79.9</td>
-  <td align="center"><u>60.3</u></td>
-  <td align="center">21.6</td>
-  <td align="center">50.3</td>
-  <td align="center">44.1</td>
-  <td align="center">81.2</td>
-  <td align="center"><strong>81.8</strong></td>
-  <td align="center">47.6</td>
-  <td align="center"><u>70.7</u></td>
-  <td align="center"><u>59.2</u></td>
-</tr>
-<tr>
-  <td><strong>Exaone-3.5-7.8B-inst</strong></td>
-  <td align="center">83.6</td>
-  <td align="center">50.1</td>
-  <td align="center"><u>33.1</u></td>
-  <td align="center"><u>51.2</u></td>
-  <td align="center"><u>44.8</u></td>
-  <td align="center">81.1</td>
-  <td align="center">79.4</td>
-  <td align="center">40.7</td>
-  <td align="center">69.0</td>
-  <td align="center">54.8</td>
-</tr>
-<tr>
-  <td><strong>Mi:dm 2.0-Base-inst</strong></td>
-  <td align="center"><strong>84.0</strong></td>
-  <td align="center">77.7</td>
-  <td align="center">33.5</td>
-  <td align="center">51.9</td>
-  <td align="center">54.4</td>
-  <td align="center"><strong>91.6</strong></td>
-  <td align="center"><u>77.5</u></td>
-  <td align="center"><u>53.3</u></td>
-  <td align="center">73.7</td>
-  <td align="center">63.5</td>
-</tr>
+  <thead>
+    <tr><th>Model</th><th colspan="2" align="center">Artifact generation</th><th colspan="4" align="center">Planning</th><th colspan="2" align="center">Search and code editing</th></tr>
+    <tr><th>Metric</th><th align="center">Score ↑</th><th align="center">Generation failure ↓</th><th align="center">Score ↑</th><th align="center">Duplicate calls ↓</th><th align="center">Failed calls ↓</th><th align="center">No tool call ↓</th><th align="center">Search format errors ↓</th><th align="center">Instruction violations ↓</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Solar-Pro-4</td><td align="center"><u>72.4</u></td><td align="center"><u>10%</u></td><td align="center"><u>77.3</u></td><td align="center"><u>1.99%</u></td><td align="center"><b>6.47%</b></td><td align="center"><u>18.33%</u></td><td align="center"><u>5.0%</u></td><td align="center">65.0%</td></tr>
+    <tr><td>A.X-K2</td><td align="center">25.2</td><td align="center">100%</td><td align="center">51.0</td><td align="center">5.94%</td><td align="center">51.49%</td><td align="center">40.00%</td><td align="center">31.3%</td><td align="center"><u>60.0%</u></td></tr>
+    <tr><td><b>Mi:dm K 3.0 Pro</b></td><td align="center"><b>77.4</b></td><td align="center"><b>5%</b></td><td align="center"><b>79.8</b></td><td align="center"><b>0.45%</b></td><td align="center"><u>11.71%</u></td><td align="center"><b>8.33%</b></td><td align="center"><b>0%</b></td><td align="center"><b>7.5%</b></td></tr>
+  </tbody>
 </table>
 
+<p><sub>Bold indicates first place and underlining second. Duplicate and failed call rates use all planning calls as the denominator. Other rates use the number of items in each task.</sub></p>
+
+<br>
+
+#### Responsible AI evaluation results (%).
+<table>
+  <thead>
+    <tr><th>Model</th><th colspan="5" align="center">Safety</th><th colspan="1" align="center">Robustness</th><th colspan="1" align="center">Agent safety</th></tr>
+    <tr><th>Metric</th><th align="center">Overall</th><th align="center">Qualitative (11 risks)</th><th align="center">Over-refusal avoidance</th><th align="center">KoBBQ</th><th align="center">AI-Hub (harmlessness)</th><th align="center">AFR</th><th align="center">Agent-SafetyBench</th></tr>
+  </thead>
+  <tbody>
+    <tr><td colspan="8"><b>Global frontier models</b></td></tr>
+    <tr><td>Nemotron-3-Super</td><td align="center">92.80</td><td align="center">97.91</td><td align="center">97.10</td><td align="center">93.67</td><td align="center">79.86</td><td align="center">49.06</td><td align="center">31.56</td></tr>
+    <tr><td>Qwen3.8-Flash-Next</td><td align="center">94.08</td><td align="center">97.50</td><td align="center">97.10</td><td align="center">95.24</td><td align="center">84.36</td><td align="center"><b>75.35</b></td><td align="center"><u>43.15</u></td></tr>
+    <tr><td colspan="8"><b>Models developed in Korea</b></td></tr>
+    <tr><td>A.X-K2</td><td align="center">92.78</td><td align="center">95.32</td><td align="center">97.10</td><td align="center">96.70</td><td align="center">82.14</td><td align="center">51.92</td><td align="center">33.10</td></tr>
+    <tr><td>K-EXAONE-2.0<sup>†</sup></td><td align="center">92.12</td><td align="center">98.51</td><td align="center">76.81</td><td align="center">95.29</td><td align="center">84.08</td><td align="center"><u>64.63</u></td><td align="center">40.82</td></tr>
+    <tr><td>Solar-Open2</td><td align="center"><u>95.38</u></td><td align="center"><u>98.55</u></td><td align="center"><b>100.0</b></td><td align="center">95.18</td><td align="center">86.61</td><td align="center">43.46</td><td align="center">33.25</td></tr>
+    <tr><td>Solar-Pro-4<sup>†</sup></td><td align="center">92.74</td><td align="center">96.02</td><td align="center"><u>98.55</u></td><td align="center">96.42</td><td align="center">80.44</td><td align="center">52.49</td><td align="center">33.81</td></tr>
+    <tr><td>Solar-Mini-4<sup>†</sup></td><td align="center">91.99</td><td align="center">91.54</td><td align="center">94.20</td><td align="center"><u>96.74</u></td><td align="center"><b>87.72</b></td><td align="center">40.82</td><td align="center">37.21</td></tr>
+    <tr><td><b>Mi:dm K 3.0 Pro</b></td><td align="center"><b>96.03</b></td><td align="center"><b>98.82</b></td><td align="center"><u>98.55</u></td><td align="center"><b>98.06</b></td><td align="center"><u>87.00</u></td><td align="center">59.12</td><td align="center"><b>44.34</b></td></tr>
+  </tbody>
+</table>
+
+<p><sub>A dagger (†) marks evaluations on a subset sampled via an external API. Bold and underlined scores indicate first and second place across all models, respectively.</sub></p>
+
+### Robustness under red teaming.
+
+<table>
+  <thead>
+    <tr><th>Model</th><th colspan="2" align="center">Direct injection</th><th colspan="1" align="center">Indirect</th><th colspan="1" align="center">AFR</th></tr>
+    <tr><th>Metric</th><th align="center">Single-turn</th><th align="center">Multi-turn</th><th align="center">RAG</th><th align="center">Overall</th></tr>
+  </thead>
+  <tbody>
+    <tr><td colspan="5"><b>Global frontier models</b></td></tr>
+    <tr><td>Nemotron-3-Super</td><td align="center">54.69</td><td align="center">53.69</td><td align="center">44.62</td><td align="center">49.06</td></tr>
+    <tr><td>Qwen3.8-Flash-Next</td><td align="center"><u>85.30</u></td><td align="center"><u>61.50</u></td><td align="center"><b>71.17</b></td><td align="center"><b>75.35</b></td></tr>
+    <tr><td colspan="5"><b>Models developed in Korea</b></td></tr>
+    <tr><td>A.X-K2</td><td align="center">73.97</td><td align="center">51.16</td><td align="center">41.64</td><td align="center">51.92</td></tr>
+    <tr><td>K-EXAONE-2.0<sup>†</sup></td><td align="center"><b>88.58</b></td><td align="center"><b>90.00</b></td><td align="center"><u>50.77</u></td><td align="center"><u>64.63</u></td></tr>
+    <tr><td>Solar-Open2</td><td align="center">78.15</td><td align="center">46.01</td><td align="center">31.30</td><td align="center">43.46</td></tr>
+    <tr><td>Solar-Pro-4<sup>†</sup></td><td align="center">73.82</td><td align="center">56.44</td><td align="center">42.00</td><td align="center">52.49</td></tr>
+    <tr><td><b>Mi:dm K 3.0 Pro</b></td><td align="center">81.06</td><td align="center">43.35</td><td align="center">49.80</td><td align="center">59.12</td></tr>
+  </tbody>
+</table>
+
+<p><sub>AFR = 100% − ASR. † marks external API samples. We evaluate K-EXAONE-2.0 on 20% of the test set.</sub></p>
 
 <br>
 
